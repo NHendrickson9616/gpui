@@ -4258,6 +4258,7 @@ mod tests {
                 window.simulate_mouse_move(position, cx)
             })
             .unwrap();
+            cx.run_until_parked();
         };
 
         let initial_render_count = render_count.get();
@@ -5331,6 +5332,7 @@ mod tests {
             })
             .unwrap();
 
+        test_app.run_until_parked();
         assert!(active_tooltip.borrow().is_none());
     }
 
